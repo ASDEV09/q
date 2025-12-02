@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fetch API Example</title>
+</head>
+<body>
+  <h1>Student Data</h1>
+  <div id="data"></div>
+
+  <script>
+    // API se data fetch karte hain
+    fetch('/api')
+      .then(response => response.json())
+      .then(data => {
+        const container = document.getElementById('data')
+
+        data.forEach(item => {
+          // Har object ke liye ek div bana rahe hain
+          const div = document.createElement('div')
+          div.innerHTML = `
+            <h2>${item.name}</h2>
+            <p>Father Name: ${item.fatherName}</p>
+            <img src="${item.img}" alt="${item.name}" width="150">
+            <hr>
+          `
+          container.appendChild(div)
+        })
+      })
+      .catch(error => console.error('Error:', error))
+  </script>
+</body>
+</html>
